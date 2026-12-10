@@ -1,6 +1,4 @@
 // Typing effect
-
-const roles = [
 const roles = [
     "Full Stack Software Engineer",
     "Java & Spring Boot Developer",
