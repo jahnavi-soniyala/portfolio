@@ -1,42 +1,47 @@
-// Typing effect
+
+// ======================================
+// TYPING ANIMATION
+// ======================================
+
 const roles = [
-    "Full Stack Software Engineer",
-    "Java & Spring Boot Developer",
+    "Full-Stack Software Engineer",
     "React.js Frontend Developer",
+    "Java & Spring Boot Developer",
     "Python & Flask Developer",
     "AI & Machine Learning Enthusiast",
     "Generative AI & Agentic AI Explorer"
 ];
 
+const typingElement = document.getElementById("typing");
+
 let roleIndex = 0;
 let charIndex = 0;
-let deleting = false;
+let isDeleting = false;
 
 function typeEffect() {
-    const typingElement = document.getElementById("typing");
 
     if (!typingElement) return;
 
     const currentRole = roles[roleIndex];
 
-    if (deleting) {
-        typingElement.textContent =
-            currentRole.substring(0, charIndex--);
+    if (isDeleting) {
+        charIndex--;
     } else {
-        typingElement.textContent =
-            currentRole.substring(0, charIndex++);
+        charIndex++;
     }
 
-    let delay = deleting ? 50 : 100;
+    typingElement.textContent =
+        currentRole.substring(0, charIndex);
 
-    if (!deleting && charIndex > currentRole.length) {
-        deleting = true;
-        delay = 1200;
+    let delay = isDeleting ? 45 : 90;
+
+    if (!isDeleting && charIndex === currentRole.length) {
+        isDeleting = true;
+        delay = 1500;
     }
 
-    if (deleting && charIndex < 0) {
-        deleting = false;
-        charIndex = 0;
+    if (isDeleting && charIndex === 0) {
+        isDeleting = false;
         roleIndex = (roleIndex + 1) % roles.length;
         delay = 400;
     }
@@ -44,54 +49,49 @@ function typeEffect() {
     setTimeout(typeEffect, delay);
 }
 
-document.addEventListener("DOMContentLoaded", typeEffect);
-
-
-// Fade-in animation
-const observer = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-        if (entry.isIntersecting) {
-            entry.target.classList.add("visible");
-        }
-    });
-}, { threshold: 0.15 });
-
-document.querySelectorAll(".fade-in").forEach(section => {
-    observer.observe(section);
-});
-
-const text = "Java Developer | Backend Developer | AI & Cloud Enthusiast";
-let index = 0;
-function typeEffect() {
-  if (index < text.length) {
-    document.getElementById("typing").innerHTML += text.charAt(index);
-    index++;
-    setTimeout(typeEffect, 100);
-  }
+if (typingElement) {
+    typeEffect();
 }
-window.onload = typeEffect;
-// Add animation when project cards appear
-document.addEventListener("DOMContentLoaded", () => {
-  const cards = document.querySelectorAll(".project-card");
-  cards.forEach((card, index) => {
-    card.style.opacity = "0";
-    card.style.transform = "translateY(30px)";
-    setTimeout(() => {
-      card.style.transition = "all 0.6s ease";
-      card.style.opacity = "1";
-      card.style.transform = "translateY(0)";
-    }, index * 300);
-  });
-});
 
-// Fade-in on scroll
-const faders = document.querySelectorAll('.fade-in');
-window.addEventListener('scroll', () => {
-  const triggerBottom = window.innerHeight * 0.8;
-  faders.forEach(el => {
-    const boxTop = el.getBoundingClientRect().top;
-    if (boxTop < triggerBottom) {
-      el.classList.add('visible');
-    }
-  });
-});
+
+// ======================================
+// SCROLL FADE-IN ANIMATION
+// ======================================
+
+document.documentElement.classList.add("js-enabled");
+
+const sections = document.querySelectorAll(".fade-in");
+
+if ("IntersectionObserver" in window) {
+
+    const observer = new IntersectionObserver(
+        (entries, observerInstance) => {
+
+            entries.forEach(entry => {
+
+                if (entry.isIntersecting) {
+
+                    entry.target.classList.add("visible");
+
+                    observerInstance.unobserve(entry.target);
+                }
+
+            });
+
+        },
+        {
+            threshold: 0.12
+        }
+    );
+
+    sections.forEach(section => {
+        observer.observe(section);
+    });
+
+} else {
+
+    sections.forEach(section => {
+        section.classList.add("visible");
+    });
+
+}
