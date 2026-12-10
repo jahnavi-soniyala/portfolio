@@ -1,11 +1,13 @@
 // Typing effect
 
 const roles = [
-    "Software Engineer",
-    "Java Backend Developer",
-    "Full Stack Developer",
+const roles = [
+    "Full Stack Software Engineer",
+    "Java & Spring Boot Developer",
+    "React.js Frontend Developer",
+    "Python & Flask Developer",
     "AI & Machine Learning Enthusiast",
-    "Spring Boot Developer"
+    "Generative AI & Agentic AI Explorer"
 ];
 
 let roleIndex = 0;
