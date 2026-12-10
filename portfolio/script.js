@@ -1,4 +1,65 @@
 // Typing effect
+
+const roles = [
+    "Software Engineer",
+    "Java Backend Developer",
+    "Full Stack Developer",
+    "AI & Machine Learning Enthusiast",
+    "Spring Boot Developer"
+];
+
+let roleIndex = 0;
+let charIndex = 0;
+let deleting = false;
+
+function typeEffect() {
+    const typingElement = document.getElementById("typing");
+
+    if (!typingElement) return;
+
+    const currentRole = roles[roleIndex];
+
+    if (deleting) {
+        typingElement.textContent =
+            currentRole.substring(0, charIndex--);
+    } else {
+        typingElement.textContent =
+            currentRole.substring(0, charIndex++);
+    }
+
+    let delay = deleting ? 50 : 100;
+
+    if (!deleting && charIndex > currentRole.length) {
+        deleting = true;
+        delay = 1200;
+    }
+
+    if (deleting && charIndex < 0) {
+        deleting = false;
+        charIndex = 0;
+        roleIndex = (roleIndex + 1) % roles.length;
+        delay = 400;
+    }
+
+    setTimeout(typeEffect, delay);
+}
+
+document.addEventListener("DOMContentLoaded", typeEffect);
+
+
+// Fade-in animation
+const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+        }
+    });
+}, { threshold: 0.15 });
+
+document.querySelectorAll(".fade-in").forEach(section => {
+    observer.observe(section);
+});
+
 const text = "Java Developer | Backend Developer | AI & Cloud Enthusiast";
 let index = 0;
 function typeEffect() {
